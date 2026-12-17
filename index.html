@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https:; base-uri 'self'; form-action 'self'">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" data-i18n-meta="meta.description" content="Atlas Runner — a browser endless-runner game by Suryansh Thakur. Jump rocks, duck branches, leap gaps and collect stamps across the Builder's Atlas. Built with vanilla Canvas and JavaScript." />
+  <title data-i18n-meta="meta.title">The Trail Run · Atlas Runner — Workshop No. 10 | The Builder's Atlas</title>
+  <link rel="canonical" href="https://beingcrazyasalways.github.io/atlas-runner/" />
+  <link rel="alternate" hreflang="en" href="https://beingcrazyasalways.github.io/atlas-runner/?lang=en" />
+  <link rel="alternate" hreflang="ja" href="https://beingcrazyasalways.github.io/atlas-runner/?lang=ja" />
+  <link rel="alternate" hreflang="x-default" href="https://beingcrazyasalways.github.io/atlas-runner/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" data-i18n-meta="meta.ogLocale" content="en_US" />
+  <meta property="og:title" data-i18n-meta="meta.ogTitle" content="The Trail Run · Atlas Runner" />
+  <meta property="og:description" data-i18n-meta="meta.ogDescription" content="A playable endless-runner across the Builder's Atlas: jump, duck, collect stamps, chase the high score. Vanilla Canvas + JavaScript." />
+  <meta property="og:url" content="https://beingcrazyasalways.github.io/atlas-runner/" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" data-i18n-meta="meta.twTitle" content="The Trail Run · Atlas Runner" />
+  <meta name="twitter:description" data-i18n-meta="meta.twDescription" content="A playable endless-runner across the Builder's Atlas: jump, duck, collect stamps, chase the high score. Vanilla Canvas + JavaScript." />
+  <script type="application/ld+json" id="ld-app">{"@context":"https://schema.org","@type":"VideoGame","name":"Atlas Runner","applicationCategory":"GameApplication","operatingSystem":"Web","inLanguage":"en","author":{"@type":"Person","name":"Suryansh Thakur"},"description":"A browser endless-runner game across The Builder's Atlas: jump rocks, duck branches, leap gaps, collect stamps. Built with vanilla Canvas and JavaScript.","url":"https://beingcrazyasalways.github.io/atlas-runner/"}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet" />
+  <script src="theme-init.js?v=3"></script>
+  <link rel="stylesheet" href="style.css?v=3" />
+</head>
+<body class="workshop workshop-10">
+  <a class="skip-link" href="#main" data-i18n="skip">Skip to main content</a>
+
+  <div class="atlas-strip">
+    <a class="atlas-brand" rel="noopener noreferrer" href="https://beingcrazyasalways.github.io/Suryansh-Portfolio/#projects" aria-label="Back to The Builder's Atlas portfolio" data-i18n-attr="aria-label:strip.brandAria">
+      <span class="compass" aria-hidden="true"><svg viewBox="0 0 40 40" focusable="false"><circle cx="20" cy="20" r="16.5"></circle><path d="M20 1.5v5M20 33.5v5M1.5 20h5M33.5 20h5"></path><text x="20" y="24.5" text-anchor="middle">ST</text></svg></span>
+      <span class="atlas-strip-text" data-i18n="strip.text">Workshop No. 10 — a Suryansh Thakur build · Part of The Builder's Atlas</span>
+    </a>
+    <span class="atlas-strip-actions">
+      <a class="atlas-back" rel="noopener noreferrer" href="https://beingcrazyasalways.github.io/Suryansh-Portfolio/#projects" data-i18n="strip.back">← Back to the Atlas</a>
+      <span class="lang-switch" role="group" data-i18n-attr="aria-label:common.language" aria-label="Language"><button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button><button type="button" class="lang-btn" data-lang="ja" aria-pressed="false">日本語</button></span>
+      <button type="button" class="theme-toggle" id="atlasThemeToggle" aria-pressed="false">◐ <span data-i18n="common.theme">Theme</span></button>
+    </span>
+  </div>
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="trail-mark" aria-hidden="true">
+        <svg viewBox="0 0 64 64" focusable="false">
+          <circle class="tm-sun" cx="46" cy="18" r="7"></circle>
+          <path class="tm-ridge" d="M2 44 L16 28 L26 38 L38 22 L62 44"></path>
+          <path class="tm-trail" d="M2 54 C16 48 30 58 44 52 L62 54"></path>
+          <circle class="tm-dot" cx="14" cy="51" r="2.4"></circle>
+        </svg>
+      </div>
+      <div>
+        <p class="brand-name">ATLAS <span>RUNNER</span></p>
+        <p class="brand-workshop" data-i18n="brand.workshop">The Trail Run · Workshop No. 10</p>
+        <p class="brand-sub" data-i18n="brand.sub">Atlas Runner — endless-runner game</p>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <span class="demo-pill" data-i18n="demo.pill">Playable game · browser only</span>
+      <button type="button" class="btn btn-ghost btn-small" id="soundToggle" aria-pressed="true" data-i18n="btn.soundOn">Sound: on</button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="masthead" aria-label="Workshop introduction" data-i18n-attr="aria-label:masthead.aria">
+      <p class="masthead-eyebrow" data-i18n="masthead.eyebrow">Workshop No. 10 · The Builder's Atlas · Game Development</p>
+      <h1 class="stamp-title" data-i18n="masthead.title">The Trail Run</h1>
+      <p class="masthead-sub" data-i18n="masthead.sub">Game development was my B.Tech interdisciplinary minor — this is that training, playable. Guide a little explorer across the Atlas: jump the rocks, duck the branches, leap the gaps and collect stamps as the trail speeds up. Every 500 metres you enter the next Atlas zone.</p>
+      <p class="masthead-honest" data-i18n="masthead.honest">Built with vanilla Canvas and JavaScript — a browser game demonstrating game-dev fundamentals: a fixed-timestep game loop, gravity physics, AABB collision, a state machine and procedural spawning. Runs entirely on your device; your best score is saved locally.</p>
+    </section>
+
+    <section class="stage-wrap" aria-label="Atlas Runner game stage" data-i18n-attr="aria-label:stage.aria">
+      <div class="game-hud" aria-hidden="false">
+        <div class="hud-item"><span class="hud-num" id="hudScore">0</span><span class="hud-lbl" data-i18n="hud.score">Score</span></div>
+        <div class="hud-item"><span class="hud-num" id="hudDistance">0 m</span><span class="hud-lbl" data-i18n="hud.distance">Distance</span></div>
+        <div class="hud-item"><span class="hud-num" id="hudStamps">0</span><span class="hud-lbl" data-i18n="hud.stamps">Stamps</span></div>
+        <div class="hud-item"><span class="hud-num hud-hearts" id="hudLives">♥♥♥</span><span class="hud-lbl" data-i18n="hud.lives">Lives</span></div>
+        <div class="hud-item"><span class="hud-num" id="hudLevel">1</span><span class="hud-lbl" data-i18n="hud.level">Level</span></div>
+        <div class="hud-item hud-zone"><span class="hud-num hud-zone-name" id="hudZone">Basecamp</span><span class="hud-lbl" data-i18n="hud.zone">Zone</span></div>
+        <div class="hud-item"><span class="hud-num" id="hudBest">0</span><span class="hud-lbl" data-i18n="hud.best">Best</span></div>
+      </div>
+
+      <div class="stage" id="stage">
+        <canvas id="gameCanvas" width="960" height="360" tabindex="0" role="img" aria-label="Atlas Runner game canvas. Use Space or Arrow Up to jump, Arrow Down to duck, P to pause. On touch screens, tap to jump and swipe down to duck." data-i18n-attr="aria-label:canvas.aria"></canvas>
+        <p class="zone-banner" id="zoneBanner" hidden></p>
+
+        <div class="overlay" id="overlayStart">
+          <h2 class="overlay-title" data-i18n="overlay.startTitle">Atlas Runner</h2>
+          <p class="overlay-body" data-i18n="overlay.startBody">Run the Atlas trail. Jump rocks and gaps, duck under branches, and collect stamps for bonus points. You have 3 hearts — the trail gets faster every level.</p>
+          <ul class="overlay-how">
+            <li data-i18n="overlay.how1">Jump — Space, ↑, tap, or the Jump button</li>
+            <li data-i18n="overlay.how2">Duck — ↓, swipe down, or the Duck button</li>
+            <li data-i18n="overlay.how3">Pause — P or the Pause button</li>
+          </ul>
+          <button type="button" class="btn btn-primary btn-big" id="startBtn" data-i18n="overlay.startBtn">▶ Start running</button>
+        </div>
+
+        <div class="overlay" id="overlayPause" hidden>
+          <h2 class="overlay-title" data-i18n="overlay.paused">Paused</h2>
+          <p class="overlay-body" data-i18n="overlay.pausedBody">The trail waits for you.</p>
+          <button type="button" class="btn btn-primary btn-big" id="resumeBtn" data-i18n="overlay.resume">▶ Resume</button>
+        </div>
+
+        <div class="overlay" id="overlayOver" hidden>
+          <h2 class="overlay-title" data-i18n="overlay.overTitle">Trail's end</h2>
+          <p class="overlay-body" data-i18n="overlay.overBody">The explorer rests. The Atlas remembers your run.</p>
+          <p class="new-best" id="newBest" hidden data-i18n="overlay.newBest">New best score!</p>
+          <dl class="final-stats">
+            <div><dt data-i18n="overlay.finalScore">Final score</dt><dd id="finalScore">0</dd></div>
+            <div><dt data-i18n="overlay.finalDistance">Distance</dt><dd id="finalDistance">0 m</dd></div>
+            <div><dt data-i18n="overlay.finalStamps">Stamps collected</dt><dd id="finalStamps">0</dd></div>
+          </dl>
+          <button type="button" class="btn btn-primary btn-big" id="restartBtn" data-i18n="overlay.restart">↻ Run again</button>
+        </div>
+      </div>
+
+      <div class="controls">
+        <button type="button" class="btn btn-control" id="jumpBtn" data-i18n="btn.jump">Jump</button>
+        <button type="button" class="btn btn-control" id="duckBtn" data-i18n="btn.duck">Duck</button>
+        <button type="button" class="btn btn-control" id="pauseBtn" data-i18n="btn.pause">Pause</button>
+      </div>
+    </section>
+
+    <section class="panel" aria-label="How to play" data-i18n-attr="aria-label:howto.aria">
+      <h2 class="panel-title"><span class="panel-dot" aria-hidden="true"></span> <span data-i18n="howto.title">How to play</span></h2>
+      <p data-i18n-html="howto.body">You run automatically — your job is timing. <strong>Rocks</strong> and <strong>gaps</strong> need a jump; <strong>low branches</strong> need a duck. <strong>Stamps</strong> are worth 50 points each and often float where a jump will reach them. Hitting an obstacle costs a heart and grants a moment of invulnerability; falling into a gap costs a heart and puts you back on the trail. Speed and obstacle density rise with every level (each 500 m), and the sky shifts as you cross the Atlas zones. Lose all 3 hearts and the run ends — your best score is kept on this device.</p>
+    </section>
+
+    <section class="panel" aria-label="Game development fundamentals in this build" data-i18n-attr="aria-label:tech.aria">
+      <h2 class="panel-title"><span class="panel-dot" aria-hidden="true"></span> <span data-i18n="tech.title">Under the hood — game-dev fundamentals</span></h2>
+      <ul class="tech-list">
+        <li data-i18n-html="tech.b1"><strong>Game loop:</strong> requestAnimationFrame with a fixed-timestep update (120 Hz logic, interpolated render), so physics feel identical on 60 Hz and 144 Hz screens.</li>
+        <li data-i18n-html="tech.b2"><strong>Physics:</strong> gravity, jump velocity and ground collision integrated per tick; ducking shrinks the hitbox; gaps remove the ground beneath you.</li>
+        <li data-i18n-html="tech.b3"><strong>Collision:</strong> axis-aligned bounding boxes (AABB) for obstacles and pickups, with a short invulnerability window after each hit.</li>
+        <li data-i18n-html="tech.b4"><strong>State machine:</strong> ready → running → paused → game over, with level-ups driven by distance milestones.</li>
+        <li data-i18n-html="tech.b5"><strong>Procedural spawning:</strong> obstacle patterns and stamp arcs are generated with fairness rules (minimum gaps scaled to speed), so every run is different but always survivable.</li>
+        <li data-i18n-html="tech.b6"><strong>Rendering:</strong> layered parallax (sky, compass ring, mountain ridges, ink-line terrain) drawn each frame on Canvas; the explorer is a hand-coded blocky sprite with a run cycle.</li>
+      </ul>
+      <p class="tech-note" data-i18n="tech.note">My degree minor covered game development with Unity, Blender and Maya; this workshop rebuilds those same fundamentals — loop, physics, collision, state, spawning — in plain browser JavaScript so anyone can play it instantly.</p>
+    </section>
+
+    <section class="panel panel-credits" aria-label="Credits and build notes" data-i18n-attr="aria-label:credits.aria">
+      <h2 class="panel-title"><span class="panel-dot" aria-hidden="true"></span> <span data-i18n="credits.title">Credits &amp; build notes</span></h2>
+      <p data-i18n-html="credits.body">An honest note on how this game was made: <strong>Atlas Runner is built with HTML5 Canvas and JavaScript — not Unity, Blender or Maya.</strong> That is deliberate. A browser build runs instantly for anyone, with no downloads or installs, and it proves the same game-development fundamentals I trained in during my B.Tech Game Development minor (Unity, Blender, Maya): the game loop, physics, collision, state machines and procedural generation. The engine changed; the craft didn't.</p>
+      <p class="credits-cta"><span data-i18n="credits.cta">Want a specialised game or app built in Unity? Just ask Suryansh.</span> <a class="btn btn-primary btn-small" href="mailto:suryanshthakurwk@gmail.com?subject=Unity%20game%20%2F%20app%20enquiry%20%E2%80%94%20Suryansh%20Thakur" data-i18n="credits.ctaBtn">Email Suryansh</a></p>
+      <p class="credits-line" data-i18n="credits.line">Design, code &amp; art: Suryansh Thakur · Workshop No. 10 of The Builder's Atlas · No downloads, no trackers — your best score stays on your device.</p>
+    </section>
+  </main>
+
+  <footer class="atlas-footer">
+    <p class="atlas-footer-main" data-i18n="footer.main">Built by Suryansh Thakur — a playable browser game, runs entirely on your device. Part of The Builder's Atlas.</p>
+    <p class="atlas-links"><a rel="noopener noreferrer" href="https://beingcrazyasalways.github.io/Suryansh-Portfolio/#projects" data-i18n="footer.portfolio">Portfolio — The Builder's Atlas</a> · <a rel="noopener noreferrer" href="https://github.com/beingcrazyasalways/atlas-runner" data-i18n="footer.github">GitHub repository</a></p>
+    <p class="palette-dots" aria-label="Palette: Ink Black #0B0C0E, Bone #EDE9E1, Dawn Coral #E8734A (dark) / #C4532A (light)" data-i18n-attr="aria-label:footer.paletteAria"><span class="dot-swatch sw-bg" title="Ink Black #0B0C0E / Paper #FAF8F3" data-i18n-attr="title:pal.bg"></span><span class="dot-swatch sw-text" title="Bone #EDE9E1 / Ink #17181A" data-i18n-attr="title:pal.text"></span><span class="dot-swatch sw-accent" title="Dawn Coral dark #E8734A" data-i18n-attr="title:pal.accent"></span><span class="dot-swatch sw-accent-text" title="Dawn Coral light #C4532A" data-i18n-attr="title:pal.accentText"></span><span class="palette-note" data-i18n="pal.note">Dawn Coral · Midnight / Daylight Atlas</span></p>
+  </footer>
+
+  <p class="sr-only" id="liveRegion" aria-live="polite"></p>
+  <script src="i18n.js?v=3"></script>
+  <script src="app.js?v=3"></script>
+</body>
+</html>
