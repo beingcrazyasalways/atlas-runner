@@ -3,7 +3,7 @@
 **Workshop No. 10 of The Builder's Atlas** · A 3D three-lane endless runner by Suryansh Thakur.
 Play it live: https://beingcrazyasalways.github.io/atlas-runner/
 
-Guide **Shiv**, Suryansh's 3D companion character, down a mountain trail across the Builder's Atlas. Switch lanes to dodge stone blocks, jump the rocks, slide under overhead barriers, and collect stamps as the trail speeds up. Every 500 m you enter the next Atlas zone and the sky cycles dawn → day → dusk → night.
+Guide **Shiv**, Suryansh's 3D companion character, down a bright mountain trail across the Builder's Atlas. Shiv runs away from the camera, Subway-Surfers style. Switch lanes to dodge stone blocks, jump the rocks, slide under overhead barriers, ride ramps onto raised platforms, and collect stamps as the trail speeds up. Every 500 m you enter the next Atlas zone and the sky cycles dawn → day → golden dusk → starry night.
 
 ## Controls
 
@@ -17,17 +17,19 @@ Guide **Shiv**, Suryansh's 3D companion character, down a mountain trail across 
 - **Stone blocks** fill a whole lane — switch lanes.
 - **Rocks** — jump them.
 - **Overhead barriers** — slide under them (a high jump also clears).
+- **Ramps** launch Shiv onto raised platform stretches with stamp arcs, then drop back to the trail.
 - **Stamps** are worth 50 points each.
 - You have **3 hearts**. A hit costs a heart, slows Shiv briefly, and grants a short invulnerability window (he blinks).
 - Score = distance (m) + stamps × 50. Your best score is stored locally on your device.
 
 ## Tech
 
-- **Three.js (r128)** real-time 3D: perspective camera with speed FOV kick, fog, soft shadows, recycled track segments and pooled scenery (pines, rocks, signs, compass rings).
-- **Code-built 3D runner**: a compact version of the portfolio's Shiv model (wavy hair, beard, olive trucker jacket, white shirt, jeans, sneakers) with run-cycle, lane-lean, jump-tuck, slide and stumble animation.
-- **Testable core** (`window.AtlasRunner3D`): DOM-free game logic — lane state, gravity physics, AABB collision in lane/z space, fair procedural spawning (a passable lane always exists; row spacing scales with speed), and a ready → running → paused → game-over state machine — running on a fixed 120 Hz timestep.
-- **Performance**: object pooling for obstacles/stamps/scenery, pixel ratio capped at 2, auto-pause when the tab is hidden, reduced-motion support (slower speed, no camera shake).
-- **Audio**: WebAudio blips (jump / slide / collect / hit / level-up), created on first interaction, mutable and persisted.
+- **Three.js (r128)** real-time 3D: perspective camera with speed FOV kick, gradient sky dome, layered foggy mountain ranges, drifting clouds, sun glow/stars, soft shadows, recycled elevated track segments and pooled scenery (pines, rocks, signs, compass rings).
+- **Code-built 3D runner**: a compact version of the portfolio's Shiv model (wavy hair, beard, olive trucker jacket, backpack, white shirt, jeans, sneakers) viewed from behind, with articulated two-segment run cycle, foot-plant dust, lane-lean/cross-step, jump tuck, landing squash, slide dust and stumble animation. He turns to face the camera on the game-over screen.
+- **Ramps & platforms**: smooth elevation zones in the core logic raise the track, launch Shiv at the ramp lip, carry stamp arcs across the platform, and drop back down — always traversable, with lighter obstacles on platforms and none on slopes.
+- **Testable core** (`window.AtlasRunner3D`): DOM-free game logic — lane state, gravity physics, elevation, AABB collision in lane/z space, fair procedural spawning (a passable lane always exists; row spacing scales with speed), and a ready → running → paused → game-over state machine — running on a fixed 120 Hz timestep.
+- **Performance**: object pooling for obstacles/stamps/scenery/dust, pixel ratio capped at 2, auto-pause when the tab is hidden, reduced-motion support (slower speed, no camera shake).
+- **Audio**: WebAudio blips (jump / slide / collect / hit / level-up) plus a generative adventure music loop (pentatonic plucks + soft pads at ~100 BPM) that adds layers with speed level, ducks on hits, stops on pause/game over with a short jingle, and shares the persisted mute toggle.
 - **Bilingual**: full English / Japanese UI via the Atlas i18n runtime (`?lang=ja`), plus Midnight/Daylight themes.
 - **Privacy**: no trackers, no network calls beyond fonts/Three.js CDN; best score and sound preference stay in `localStorage`. If WebGL is unavailable, the page explains and links back to the Atlas.
 

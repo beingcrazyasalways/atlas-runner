@@ -4,7 +4,7 @@
 :root{
   --bg:#0B0C0E; --panel:#141619; --panel-2:#1B1E22; --text:#EDE9E1; --muted:#A9A49A;
   --line:rgba(237,233,225,.16); --accent:#E8734A; --accent-text:#F0936B; --accent-ink:#1A0E08;
-  --ember:#E9A13B; --olive:#7A8B4F; --sky-1:#2A1E33; --sky-2:#5C3049; --sky-3:#C95F3B;
+  --ember:#E9A13B; --olive:#7A8B4F; --sky-1:#6FA8DC; --sky-2:#FFE3B3; --sky-3:#FFF3D6;
   --radius:14px; --shadow:0 10px 30px rgba(0,0,0,.35);
 }
 html[data-theme="light"]{
