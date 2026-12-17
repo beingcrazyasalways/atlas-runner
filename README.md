@@ -1,55 +1,46 @@
-# Atlas Runner — The Trail Run (Workshop No. 10)
+# Atlas Runner 3D — The Trail Run
 
-A playable browser endless-runner game by **Suryansh Thakur**, part of [The Builder's Atlas](https://beingcrazyasalways.github.io/Suryansh-Portfolio/#projects) portfolio.
+**Workshop No. 10 of The Builder's Atlas** · A 3D three-lane endless runner by Suryansh Thakur.
+Play it live: https://beingcrazyasalways.github.io/atlas-runner/
 
-Guide a little explorer across the Atlas: jump rocks and gaps, duck under low branches, and collect stamps as the trail speeds up. Every 500 metres you enter the next Atlas zone (Basecamp → Story Ridge → The Workshops → …) and the sky shifts with you. Three hearts; when they're gone, the run ends and your best score is kept on your device.
-
-**Play it:** https://beingcrazyasalways.github.io/atlas-runner/
-
-## Why this exists
-
-Game development was my B.Tech interdisciplinary minor (Unity, Blender, Maya). This workshop rebuilds those same fundamentals in plain browser JavaScript so anyone can play instantly — no install, no engine download.
+Guide **Shiv**, Suryansh's 3D companion character, down a mountain trail across the Builder's Atlas. Switch lanes to dodge stone blocks, jump the rocks, slide under overhead barriers, and collect stamps as the trail speeds up. Every 500 m you enter the next Atlas zone and the sky cycles dawn → day → dusk → night.
 
 ## Controls
 
 | Action | Keyboard | Touch | Buttons |
 |---|---|---|---|
-| Jump | Space / ↑ / W | Tap | Jump |
-| Duck | ↓ / S (hold) | Swipe down | Duck (hold) |
+| Switch lane | ← / → or A / D | Swipe left/right, or tap left/right third | ◀ Left / Right ▶ |
+| Jump | Space / ↑ / W | Swipe up, or tap centre | Jump |
+| Slide | ↓ / S | Swipe down | Slide |
 | Pause | P / Esc | — | Pause |
 
-Ducking in mid-air fast-falls. Hitting an obstacle costs a heart and grants brief invulnerability; falling into a gap costs a heart and puts you back on the trail. Stamps are worth 50 points.
+- **Stone blocks** fill a whole lane — switch lanes.
+- **Rocks** — jump them.
+- **Overhead barriers** — slide under them (a high jump also clears).
+- **Stamps** are worth 50 points each.
+- You have **3 hearts**. A hit costs a heart, slows Shiv briefly, and grants a short invulnerability window (he blinks).
+- Score = distance (m) + stamps × 50. Your best score is stored locally on your device.
 
 ## Tech
 
-- **Vanilla Canvas + JavaScript** — no libraries, no build step.
-- **Fixed-timestep game loop** (120 Hz logic via `requestAnimationFrame` accumulator), so physics feel identical on 60 Hz and 144 Hz displays.
-- **Physics:** gravity, jump velocity, ground/gap detection integrated per tick.
-- **Collision:** AABB tests for obstacles and pickups, with an invulnerability window after each hit.
-- **State machine:** `ready → running → paused → gameover`, level-ups on 500 m milestones.
-- **Procedural spawning** with fairness rules (speed-scaled minimum spacing, landing room after gaps, never a branch immediately after a gap) — every run differs, every run is survivable.
-- **Rendering:** layered parallax (sky gradient that cycles dawn → day → dusk → night by level, ember sun + compass ring, two mountain ridges, ink-line terrain with hatch marks), hand-coded blocky explorer sprite with run cycle.
-- **Sound:** tiny WebAudio blips (jump / stamp / hit / level-up), created on first interaction, mutable, persisted.
-- **Atlas family:** Midnight/Daylight themes, EN/日本語 toggle, workshop visit registration, strict CSP, zero trackers. Best score stored locally (`atlas-runner-best`).
+- **Three.js (r128)** real-time 3D: perspective camera with speed FOV kick, fog, soft shadows, recycled track segments and pooled scenery (pines, rocks, signs, compass rings).
+- **Code-built 3D runner**: a compact version of the portfolio's Shiv model (wavy hair, beard, olive trucker jacket, white shirt, jeans, sneakers) with run-cycle, lane-lean, jump-tuck, slide and stumble animation.
+- **Testable core** (`window.AtlasRunner3D`): DOM-free game logic — lane state, gravity physics, AABB collision in lane/z space, fair procedural spawning (a passable lane always exists; row spacing scales with speed), and a ready → running → paused → game-over state machine — running on a fixed 120 Hz timestep.
+- **Performance**: object pooling for obstacles/stamps/scenery, pixel ratio capped at 2, auto-pause when the tab is hidden, reduced-motion support (slower speed, no camera shake).
+- **Audio**: WebAudio blips (jump / slide / collect / hit / level-up), created on first interaction, mutable and persisted.
+- **Bilingual**: full English / Japanese UI via the Atlas i18n runtime (`?lang=ja`), plus Midnight/Daylight themes.
+- **Privacy**: no trackers, no network calls beyond fonts/Three.js CDN; best score and sound preference stay in `localStorage`. If WebGL is unavailable, the page explains and links back to the Atlas.
 
 ## Honest scope
 
-This is a front-end browser game demonstrating game-dev fundamentals — loop, physics, collision, state, spawning, rendering. It is not a Unity build and makes no claim to one; the Unity/Blender/Maya training is the degree minor behind it, and this is that training re-expressed for the web.
+Atlas Runner is built with **Three.js and JavaScript in the browser — not Unity, Blender or Maya**. That is deliberate: a browser build runs instantly for anyone, with no downloads or installs, and it proves the same game-development fundamentals Suryansh trained in during his B.Tech Game Development minor (Unity, Blender, Maya): the game loop, 3D scene and camera work, physics, collision, state machines and procedural generation. The engine changed; the craft didn't.
 
-## Credits & build notes
-
-An honest note on how this game was made: **Atlas Runner is built with HTML5 Canvas and JavaScript — not Unity, Blender or Maya.** That is deliberate. A browser build runs instantly for anyone, with no downloads or installs, and it proves the same game-development fundamentals from my B.Tech Game Development minor (Unity, Blender, Maya): the game loop, physics, collision, state machines and procedural generation. The engine changed; the craft didn't.
-
-**Want a specialised game or app built in Unity? Just ask Suryansh** — suryanshthakurwk@gmail.com
-
-Design, code & art: Suryansh Thakur · Workshop No. 10 of The Builder's Atlas · No downloads, no trackers — your best score stays on your device.
+Want a specialised game or app built in Unity? Email Suryansh: suryanshthakurwk@gmail.com
 
 ## Files
 
-- `index.html` — page, Atlas strip/footer, HUD, overlays
-- `style.css` — "The Trail Run" art direction (Dawn Coral on the Atlas Midnight/Daylight base)
-- `app.js` — game core (DOM-free, unit-testable) + Canvas rendering + input wiring
+- `index.html` — page, HUD, overlays (start / pause / game over / WebGL-fail), credits
+- `app.js` — game core + Three.js rendering + input/audio wiring
 - `i18n.js` — EN/JA dictionary + AtlasI18n runtime
-- `theme-init.js` — early theme/language + Atlas visit registration
-
-← Back to the Atlas: https://beingcrazyasalways.github.io/Suryansh-Portfolio/#projects
+- `theme-init.js` — pre-paint theme/language + Atlas visit registration
+- `style.css` — Dawn Coral art direction, Midnight/Daylight themes

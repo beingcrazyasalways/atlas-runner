@@ -2,9 +2,9 @@
 <html lang="en" data-lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https:; base-uri 'self'; form-action 'self'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https:; base-uri 'self'; form-action 'self'">
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" data-i18n-meta="meta.description" content="Atlas Runner — a browser endless-runner game by Suryansh Thakur. Jump rocks, duck branches, leap gaps and collect stamps across the Builder's Atlas. Built with vanilla Canvas and JavaScript." />
+  <meta name="description" data-i18n-meta="meta.description" content="Atlas Runner — a browser endless-runner game by Suryansh Thakur. A 3D three-lane endless runner: switch lanes, jump rocks, slide under barriers and collect stamps across the Builder's Atlas. Built with Three.js and JavaScript." />
   <title data-i18n-meta="meta.title">The Trail Run · Atlas Runner — Workshop No. 10 | The Builder's Atlas</title>
   <link rel="canonical" href="https://beingcrazyasalways.github.io/atlas-runner/" />
   <link rel="alternate" hreflang="en" href="https://beingcrazyasalways.github.io/atlas-runner/?lang=en" />
@@ -13,17 +13,17 @@
   <meta property="og:type" content="website" />
   <meta property="og:locale" data-i18n-meta="meta.ogLocale" content="en_US" />
   <meta property="og:title" data-i18n-meta="meta.ogTitle" content="The Trail Run · Atlas Runner" />
-  <meta property="og:description" data-i18n-meta="meta.ogDescription" content="A playable endless-runner across the Builder's Atlas: jump, duck, collect stamps, chase the high score. Vanilla Canvas + JavaScript." />
+  <meta property="og:description" data-i18n-meta="meta.ogDescription" content="A playable 3D endless-runner across the Builder's Atlas: switch lanes, jump, slide, collect stamps, chase the high score. Three.js + JavaScript." />
   <meta property="og:url" content="https://beingcrazyasalways.github.io/atlas-runner/" />
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:title" data-i18n-meta="meta.twTitle" content="The Trail Run · Atlas Runner" />
-  <meta name="twitter:description" data-i18n-meta="meta.twDescription" content="A playable endless-runner across the Builder's Atlas: jump, duck, collect stamps, chase the high score. Vanilla Canvas + JavaScript." />
-  <script type="application/ld+json" id="ld-app">{"@context":"https://schema.org","@type":"VideoGame","name":"Atlas Runner","applicationCategory":"GameApplication","operatingSystem":"Web","inLanguage":"en","author":{"@type":"Person","name":"Suryansh Thakur"},"description":"A browser endless-runner game across The Builder's Atlas: jump rocks, duck branches, leap gaps, collect stamps. Built with vanilla Canvas and JavaScript.","url":"https://beingcrazyasalways.github.io/atlas-runner/"}</script>
+  <meta name="twitter:description" data-i18n-meta="meta.twDescription" content="A playable 3D endless-runner across the Builder's Atlas: switch lanes, jump, slide, collect stamps, chase the high score. Three.js + JavaScript." />
+  <script type="application/ld+json" id="ld-app">{"@context":"https://schema.org","@type":"VideoGame","name":"Atlas Runner","applicationCategory":"GameApplication","operatingSystem":"Web","inLanguage":"en","author":{"@type":"Person","name":"Suryansh Thakur"},"description":"A 3D three-lane endless-runner game across The Builder's Atlas: switch lanes, jump rocks, slide under barriers, collect stamps. Built with Three.js and JavaScript.","gamePlatform":"Web browser","genre":"Endless runner","url":"https://beingcrazyasalways.github.io/atlas-runner/"}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet" />
-  <script src="theme-init.js?v=3"></script>
-  <link rel="stylesheet" href="style.css?v=3" />
+  <script src="theme-init.js?v=4"></script>
+  <link rel="stylesheet" href="style.css?v=4" />
 </head>
 <body class="workshop workshop-10">
   <a class="skip-link" href="#main" data-i18n="skip">Skip to main content</a>
@@ -66,8 +66,8 @@
     <section class="masthead" aria-label="Workshop introduction" data-i18n-attr="aria-label:masthead.aria">
       <p class="masthead-eyebrow" data-i18n="masthead.eyebrow">Workshop No. 10 · The Builder's Atlas · Game Development</p>
       <h1 class="stamp-title" data-i18n="masthead.title">The Trail Run</h1>
-      <p class="masthead-sub" data-i18n="masthead.sub">Game development was my B.Tech interdisciplinary minor — this is that training, playable. Guide a little explorer across the Atlas: jump the rocks, duck the branches, leap the gaps and collect stamps as the trail speeds up. Every 500 metres you enter the next Atlas zone.</p>
-      <p class="masthead-honest" data-i18n="masthead.honest">Built with vanilla Canvas and JavaScript — a browser game demonstrating game-dev fundamentals: a fixed-timestep game loop, gravity physics, AABB collision, a state machine and procedural spawning. Runs entirely on your device; your best score is saved locally.</p>
+      <p class="masthead-sub" data-i18n="masthead.sub">Game development was my B.Tech interdisciplinary minor — this is that training, playable. Guide Shiv, my 3D companion, across the Atlas in a three-lane endless runner: switch lanes, jump the rocks, slide under barriers and collect stamps as the trail speeds up. Every 500 metres you enter the next Atlas zone.</p>
+      <p class="masthead-honest" data-i18n="masthead.honest">Built with Three.js and JavaScript — a real-time 3D browser game demonstrating game-dev fundamentals: a fixed-timestep game loop, lane logic, gravity physics, AABB collision, a state machine, procedural track generation and object pooling. Runs entirely on your device; your best score is saved locally.</p>
     </section>
 
     <section class="stage-wrap" aria-label="Atlas Runner game stage" data-i18n-attr="aria-label:stage.aria">
@@ -82,15 +82,16 @@
       </div>
 
       <div class="stage" id="stage">
-        <canvas id="gameCanvas" width="960" height="360" tabindex="0" role="img" aria-label="Atlas Runner game canvas. Use Space or Arrow Up to jump, Arrow Down to duck, P to pause. On touch screens, tap to jump and swipe down to duck." data-i18n-attr="aria-label:canvas.aria"></canvas>
+        <canvas id="gameCanvas" width="960" height="600" tabindex="0" role="img" aria-label="Atlas Runner 3D game canvas. Use Left and Right arrows to switch lanes, Space or Arrow Up to jump, Arrow Down to slide, P to pause. On touch screens, swipe to move, jump and slide." data-i18n-attr="aria-label:canvas.aria"></canvas>
         <p class="zone-banner" id="zoneBanner" hidden></p>
 
         <div class="overlay" id="overlayStart">
           <h2 class="overlay-title" data-i18n="overlay.startTitle">Atlas Runner</h2>
-          <p class="overlay-body" data-i18n="overlay.startBody">Run the Atlas trail. Jump rocks and gaps, duck under branches, and collect stamps for bonus points. You have 3 hearts — the trail gets faster every level.</p>
+          <p class="overlay-body" data-i18n="overlay.startBody">Run the Atlas trail in 3D with Shiv. Switch lanes to dodge stone blocks, jump the rocks, slide under barriers, and collect stamps for bonus points. You have 3 hearts — the trail gets faster every level.</p>
           <ul class="overlay-how">
-            <li data-i18n="overlay.how1">Jump — Space, ↑, tap, or the Jump button</li>
-            <li data-i18n="overlay.how2">Duck — ↓, swipe down, or the Duck button</li>
+            <li data-i18n="overlay.how0">Switch lanes — ← →, swipe, or the ◀ ▶ buttons</li>
+            <li data-i18n="overlay.how1">Jump — Space, ↑, swipe up, or the Jump button</li>
+            <li data-i18n="overlay.how2">Slide — ↓, swipe down, or the Slide button</li>
             <li data-i18n="overlay.how3">Pause — P or the Pause button</li>
           </ul>
           <button type="button" class="btn btn-primary btn-big" id="startBtn" data-i18n="overlay.startBtn">▶ Start running</button>
@@ -113,36 +114,44 @@
           </dl>
           <button type="button" class="btn btn-primary btn-big" id="restartBtn" data-i18n="overlay.restart">↻ Run again</button>
         </div>
+
+        <div class="overlay" id="overlayFail" hidden>
+          <h2 class="overlay-title" data-i18n="webgl.failTitle">3D unavailable</h2>
+          <p class="overlay-body" data-i18n="webgl.failBody">This game needs WebGL, which your browser could not provide. Try a recent version of Chrome, Edge, Firefox or Safari — or head back to the Atlas to explore the other workshops.</p>
+          <a class="btn btn-primary btn-big" rel="noopener noreferrer" href="https://beingcrazyasalways.github.io/Suryansh-Portfolio/#projects" data-i18n="strip.back">← Back to the Atlas</a>
+        </div>
       </div>
 
       <div class="controls">
+        <button type="button" class="btn btn-control" id="leftBtn" data-i18n="btn.left">◀ Left</button>
         <button type="button" class="btn btn-control" id="jumpBtn" data-i18n="btn.jump">Jump</button>
-        <button type="button" class="btn btn-control" id="duckBtn" data-i18n="btn.duck">Duck</button>
+        <button type="button" class="btn btn-control" id="slideBtn" data-i18n="btn.slide">Slide</button>
+        <button type="button" class="btn btn-control" id="rightBtn" data-i18n="btn.right">Right ▶</button>
         <button type="button" class="btn btn-control" id="pauseBtn" data-i18n="btn.pause">Pause</button>
       </div>
     </section>
 
     <section class="panel" aria-label="How to play" data-i18n-attr="aria-label:howto.aria">
       <h2 class="panel-title"><span class="panel-dot" aria-hidden="true"></span> <span data-i18n="howto.title">How to play</span></h2>
-      <p data-i18n-html="howto.body">You run automatically — your job is timing. <strong>Rocks</strong> and <strong>gaps</strong> need a jump; <strong>low branches</strong> need a duck. <strong>Stamps</strong> are worth 50 points each and often float where a jump will reach them. Hitting an obstacle costs a heart and grants a moment of invulnerability; falling into a gap costs a heart and puts you back on the trail. Speed and obstacle density rise with every level (each 500 m), and the sky shifts as you cross the Atlas zones. Lose all 3 hearts and the run ends — your best score is kept on this device.</p>
+      <p data-i18n-html="howto.body">Shiv runs automatically across three lanes — your job is steering and timing. <strong>Stone blocks</strong> fill a whole lane: switch lanes to dodge them. <strong>Rocks</strong> need a jump; <strong>overhead barriers</strong> need a slide (a high jump can clear them too). <strong>Stamps</strong> are worth 50 points each and often arc where a jump will reach them. Hitting an obstacle costs a heart, slows Shiv briefly and grants a moment of invulnerability. Speed and obstacle density rise with every level (each 500 m), and the sky cycles dawn → day → dusk → night as you cross the Atlas zones. Lose all 3 hearts and the run ends — your best score is kept on this device.</p>
     </section>
 
     <section class="panel" aria-label="Game development fundamentals in this build" data-i18n-attr="aria-label:tech.aria">
       <h2 class="panel-title"><span class="panel-dot" aria-hidden="true"></span> <span data-i18n="tech.title">Under the hood — game-dev fundamentals</span></h2>
       <ul class="tech-list">
         <li data-i18n-html="tech.b1"><strong>Game loop:</strong> requestAnimationFrame with a fixed-timestep update (120 Hz logic, interpolated render), so physics feel identical on 60 Hz and 144 Hz screens.</li>
-        <li data-i18n-html="tech.b2"><strong>Physics:</strong> gravity, jump velocity and ground collision integrated per tick; ducking shrinks the hitbox; gaps remove the ground beneath you.</li>
-        <li data-i18n-html="tech.b3"><strong>Collision:</strong> axis-aligned bounding boxes (AABB) for obstacles and pickups, with a short invulnerability window after each hit.</li>
+        <li data-i18n-html="tech.b2"><strong>Physics &amp; lanes:</strong> gravity and jump velocity integrated per tick; lane changes lerp smoothly with body lean; sliding lowers the hitbox and fast-falls from a jump.</li>
+        <li data-i18n-html="tech.b3"><strong>Collision:</strong> AABB tests in lane/z space — rocks clear above a jump threshold, barriers clear while sliding, blocks never clear — with a short invulnerability window after each hit.</li>
         <li data-i18n-html="tech.b4"><strong>State machine:</strong> ready → running → paused → game over, with level-ups driven by distance milestones.</li>
-        <li data-i18n-html="tech.b5"><strong>Procedural spawning:</strong> obstacle patterns and stamp arcs are generated with fairness rules (minimum gaps scaled to speed), so every run is different but always survivable.</li>
-        <li data-i18n-html="tech.b6"><strong>Rendering:</strong> layered parallax (sky, compass ring, mountain ridges, ink-line terrain) drawn each frame on Canvas; the explorer is a hand-coded blocky sprite with a run cycle.</li>
+        <li data-i18n-html="tech.b5"><strong>Procedural generation:</strong> obstacle rows and stamp arcs spawn with fairness rules (a passable lane always exists; row spacing scales with speed), so every run differs but is always survivable.</li>
+        <li data-i18n-html="tech.b6"><strong>3D rendering:</strong> a Three.js scene with recycled track segments, pooled scenery (pines, rocks, signs, compass rings), fog and a cycling sky; Shiv is a code-built 3D model with run, jump, slide and stumble animation.</li>
       </ul>
       <p class="tech-note" data-i18n="tech.note">My degree minor covered game development with Unity, Blender and Maya; this workshop rebuilds those same fundamentals — loop, physics, collision, state, spawning — in plain browser JavaScript so anyone can play it instantly.</p>
     </section>
 
     <section class="panel panel-credits" aria-label="Credits and build notes" data-i18n-attr="aria-label:credits.aria">
       <h2 class="panel-title"><span class="panel-dot" aria-hidden="true"></span> <span data-i18n="credits.title">Credits &amp; build notes</span></h2>
-      <p data-i18n-html="credits.body">An honest note on how this game was made: <strong>Atlas Runner is built with HTML5 Canvas and JavaScript — not Unity, Blender or Maya.</strong> That is deliberate. A browser build runs instantly for anyone, with no downloads or installs, and it proves the same game-development fundamentals I trained in during my B.Tech Game Development minor (Unity, Blender, Maya): the game loop, physics, collision, state machines and procedural generation. The engine changed; the craft didn't.</p>
+      <p data-i18n-html="credits.body">An honest note on how this game was made: <strong>Atlas Runner is built with Three.js and JavaScript in the browser — not Unity, Blender or Maya.</strong> That is deliberate. A browser build runs instantly for anyone, with no downloads or installs, and it proves the same game-development fundamentals I trained in during my B.Tech Game Development minor (Unity, Blender, Maya): the game loop, 3D scene and camera work, physics, collision, state machines and procedural generation. The engine changed; the craft didn't.</p>
       <p class="credits-cta"><span data-i18n="credits.cta">Want a specialised game or app built in Unity? Just ask Suryansh.</span> <a class="btn btn-primary btn-small" href="mailto:suryanshthakurwk@gmail.com?subject=Unity%20game%20%2F%20app%20enquiry%20%E2%80%94%20Suryansh%20Thakur" data-i18n="credits.ctaBtn">Email Suryansh</a></p>
       <p class="credits-line" data-i18n="credits.line">Design, code &amp; art: Suryansh Thakur · Workshop No. 10 of The Builder's Atlas · No downloads, no trackers — your best score stays on your device.</p>
     </section>
@@ -155,7 +164,8 @@
   </footer>
 
   <p class="sr-only" id="liveRegion" aria-live="polite"></p>
-  <script src="i18n.js?v=3"></script>
-  <script src="app.js?v=3"></script>
+  <script src="i18n.js?v=4"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="app.js?v=4"></script>
 </body>
 </html>

@@ -73,7 +73,8 @@ main{max-width:1180px;margin:0 auto;padding:10px clamp(14px,4vw,40px) 40px}
 .hud-hearts{color:var(--accent-text);letter-spacing:.12em}
 .hud-zone-name{font-size:1rem;padding-top:4px}
 .stage{position:relative;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:linear-gradient(180deg,var(--sky-1),var(--sky-2) 55%,var(--sky-3));box-shadow:var(--shadow)}
-#gameCanvas{display:block;width:100%;height:auto;aspect-ratio:960/360;touch-action:none;cursor:pointer}
+#gameCanvas{display:block;width:100%;height:100%;touch-action:none;cursor:pointer;outline:none}
+.stage{aspect-ratio:16/10;max-height:min(72vh,640px);min-height:340px}
 .zone-banner{position:absolute;top:14px;left:50%;transform:translateX(-50%);margin:0;background:rgba(11,12,14,.72);color:#EDE9E1;border:1px solid rgba(237,233,225,.35);border-radius:999px;padding:8px 20px;font-family:Fraunces,Georgia,serif;font-weight:800;letter-spacing:.04em;pointer-events:none;white-space:nowrap;max-width:92%}
 .overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:20px;background:rgba(11,12,14,.55);color:#EDE9E1}
 .overlay[hidden]{display:none}
@@ -85,7 +86,7 @@ main{max-width:1180px;margin:0 auto;padding:10px clamp(14px,4vw,40px) 40px}
 .final-stats dt{font-size:.75rem;text-transform:uppercase;letter-spacing:.08em;color:#CFC9BC}
 .final-stats dd{margin:2px 0 0;font-family:Fraunces,Georgia,serif;font-weight:800;font-size:1.5rem}
 .controls{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
-.btn-control{flex:1 1 140px;min-height:56px;font-size:1.05rem;border-radius:14px}
+.btn-control{flex:1 1 110px;min-height:56px;font-size:1.02rem;border-radius:14px}
 .btn-control:active{background:var(--accent);color:var(--accent-ink)}
 
 /* Panels */
@@ -123,6 +124,7 @@ html[data-theme="light"] .sw-text{background:#17181A}
   .overlay-how{font-size:.92rem}
 }
 @media (max-width:540px){
+  .stage{aspect-ratio:4/5;min-height:420px}
   .game-hud{grid-template-columns:repeat(3,1fr)}
   .hud-zone{grid-column:span 1}
   .hud-num{font-size:1.05rem}
