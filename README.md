@@ -1,5 +1,12 @@
 # Atlas Runner 3D — The Trail Run
 
+[![Live demo](https://img.shields.io/badge/Live%20demo-Open%20now-E9A13B?style=flat-square)](https://beingcrazyasalways.github.io/atlas-runner/) [![License: MIT](https://img.shields.io/badge/License-MIT-blue?style=flat-square)](LICENSE) ![Last commit](https://img.shields.io/github/last-commit/beingcrazyasalways/atlas-runner?style=flat-square)
+
+**▶ Try it live:** https://beingcrazyasalways.github.io/atlas-runner/ — no install, runs in your browser.
+
+![Atlas Runner screenshot](docs/screenshot.webp)
+
+
 **Workshop No. 10 of The Builder's Atlas** · A 3D three-lane endless runner by Suryansh Thakur.
 Play it live: https://beingcrazyasalways.github.io/atlas-runner/
 
@@ -46,3 +53,14 @@ Want a specialised game or app built in Unity? Email Suryansh: suryanshthakurwk@
 - `i18n.js` — EN/JA dictionary + AtlasI18n runtime
 - `theme-init.js` — pre-paint theme/language + Atlas visit registration
 - `style.css` — Dawn Coral art direction, Midnight/Daylight themes
+
+## Engineering notes
+
+- Tracks are generated from a seeded RNG (`mulberry32`), so runs are reproducible and bugs can be replayed from a seed.
+- Every generated obstacle row passes a fairness audit (`auditFairness`) that guarantees a survivable path before the row spawns.
+- The update loop is delta-time based with explicit gravity/jump/slide physics, keeping speed consistent across refresh rates.
+- Terrain elevation uses smoothstep-blended zones (`elevationZoneAt`, `groundHeightAt`) so climbs feel gradual rather than stepped.
+
+## Licence
+
+MIT — see [LICENSE](LICENSE). Built by [Suryansh Thakur](https://github.com/beingcrazyasalways) as part of [The Builder's Atlas](https://beingcrazyasalways.github.io/Suryansh-Portfolio/).
